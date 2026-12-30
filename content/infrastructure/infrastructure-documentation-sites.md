@@ -19,9 +19,9 @@ and all live under one host, `docs.artur-rios.tech`.
 
 | Concern | Choice |
 | --- | --- |
-| Generator | Hugo extended, 0.165 |
+| Generator | Hugo extended, 0.173 |
 | Theme | Docsy |
-| Image | Built in a pinned Hugo image, served by static-web-server |
+| Image | Built with a pinned Hugo release, served by static-web-server |
 | Hosting | My Application Server, behind Cloudflare |
 | Address | `docs.artur-rios.tech/<repository>/` |
 | Deploys | Jenkins, on every push to `main` |
@@ -47,7 +47,7 @@ How Docsy gets into the build depends on the site:
   in `go.mod`, so its build stage copies Go in from a pinned Go image.
 
 Either way, Docsy 0.17 and newer compile their styles with Dart Sass, which
-the Hugo image lacks, so every site adds `sass-embedded` to its `package.json`
+the build image lacks, so every site adds `sass-embedded` to its `package.json`
 and puts `node_modules/.bin` on the `PATH`.
 
 ## The image checks the site
@@ -65,8 +65,9 @@ the build when:
 
 ```dockerfile
 # heimdall-docs' Dockerfile, trimmed
-FROM hugomods/hugo:debian-node-lts-0.165.0@sha256:... AS build
-# ... npm ci, then hugo --minify --baseURL "$base", logging to /tmp/hugo.log
+FROM node:26.15.1-bookworm@sha256:... AS build
+# ... Hugo's release, fetched by version and checked against its checksum,
+# npm ci, then hugo --minify --baseURL "$base", logging to /tmp/hugo.log
 
 FROM python:3.14.9-slim-bookworm@sha256:... AS verify
 COPY --from=build /out/ public/

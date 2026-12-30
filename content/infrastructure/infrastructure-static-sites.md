@@ -44,7 +44,7 @@ with its checks:
 | Static | Nothing: the files in `public/` are the site | Plain HTML and CSS repositories |
 | Vite | `npm ci && npm run build` in a pinned Node image | The placeholder page, `placeholder.artur-rios.tech` |
 | Next.js static export | `next build` with `output: 'export'` | The company page |
-| Hugo | Hugo extended in a pinned `hugomods/hugo` image | The blog, `blog.artur-rios.tech`, and this site |
+| Hugo | Hugo extended, its release pinned by version and checksum, on a pinned Node image | The blog, `blog.artur-rios.tech`, and this site |
 
 A site that does not fit one, such as the file tree generator, a Create React
 App fork, keeps its own two-stage `Dockerfile` that ends the same way.
