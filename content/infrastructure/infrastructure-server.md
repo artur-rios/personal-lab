@@ -166,7 +166,7 @@ services:
       db:
         condition: service_healthy
   db:
-    image: postgres:18.6@sha256:...
+    image: postgres:19.0@sha256:...
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: ${DB_SUPERUSER_PASSWORD}

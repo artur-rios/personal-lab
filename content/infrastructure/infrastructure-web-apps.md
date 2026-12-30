@@ -36,8 +36,8 @@ with `--enforce-lockfile`, so the build uses exactly the versions the
 repository was tested with:
 
 ```dockerfile
-FROM --platform=linux/amd64 debian:13.7-slim@sha256:... AS build
-ARG FLUTTER_VERSION=3.50.0
+FROM --platform=linux/amd64 debian:13.8-slim@sha256:... AS build
+ARG FLUTTER_VERSION=3.50.4
 ARG FLUTTER_SHA256=...
 # ... download Flutter, check the checksum, flutter precache --web
 

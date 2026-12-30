@@ -20,7 +20,7 @@ follow the same shape.
 | --- | --- |
 | Framework | ASP.NET Core on .NET 10 |
 | Image | Multi-stage: the SDK to build, the ASP.NET runtime to run, both pinned by digest |
-| Database | PostgreSQL 18, a container of its own per environment |
+| Database | PostgreSQL 19, a container of its own per environment |
 | Configuration | Environment variables, from yggdrasil's variables store |
 | Health | `/healthcheck`, and a detailed report on the private port |
 | Metrics | OpenTelemetry's Prometheus exporter, on port 9464 |
@@ -37,14 +37,14 @@ images are pinned to a version and a digest, which Renovate updates through
 pull requests:
 
 ```dockerfile
-FROM mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:... AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:... AS build
 WORKDIR /source
 COPY Directory.Packages.props ./
 COPY src/Presentation/ArturRios.Heimdall.WebApi/*.csproj src/Presentation/ArturRios.Heimdall.WebApi/
 # ... the other project files, then dotnet restore, then the sources,
 # dotnet publish, and the migrations bundle
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.13@sha256:... AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:... AS final
 WORKDIR /app
 COPY --from=build /app .
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh

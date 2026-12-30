@@ -102,7 +102,7 @@ script that packs:
 ```yaml
 publish:
   nuget:
-    image: mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:...
+    image: mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:...
     run: ci/pack.sh
     packages: "artifacts/*.nupkg"
 ```

@@ -157,11 +157,11 @@ and the names of the credentials it may use.
 # yggdrasil.yml of a .NET library, trimmed
 checks:
   test:
-    image: mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:...
+    image: mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:...
     run: ci/test.sh
     archive: "artifacts/test-results/**"
   coverage:
-    image: mcr.microsoft.com/dotnet/sdk:10.0.402@sha256:...
+    image: mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:...
     run: ci/coverage.sh
     credentials:
       REPORTGENERATOR_LICENSE: reportgenerator-license
