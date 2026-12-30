@@ -69,11 +69,11 @@ FROM node:26.15.1-bookworm@sha256:... AS build
 # ... Hugo's release, fetched by version and checked against its checksum,
 # npm ci, then hugo --minify --baseURL "$base", logging to /tmp/hugo.log
 
-FROM python:3.14.9-slim-bookworm@sha256:... AS verify
+FROM python:3.15.3-slim-bookworm@sha256:... AS verify
 COPY --from=build /out/ public/
 RUN python scripts/check_site.py --public public --build-log /tmp/hugo.log
 
-FROM joseluisq/static-web-server:2.44.1@sha256:...
+FROM joseluisq/static-web-server:2.44.4@sha256:...
 COPY --from=verify /src/public/ /public${PUBLIC_PATH}/
 ```
 

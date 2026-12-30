@@ -57,7 +57,7 @@ be run inside it, even by someone who gets in:
 
 ```dockerfile
 # The final stage of every site template, trimmed
-FROM joseluisq/static-web-server:2.44.1@sha256:...
+FROM joseluisq/static-web-server:2.44.4@sha256:...
 
 COPY --from=build /out/ /public${PUBLIC_PATH}/
 COPY <<EOF /public/healthz
